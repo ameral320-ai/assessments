@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Dr John P. Magufuli Secondary School | Form Two Algebra Mastery</title>
+    <!-- Google Fonts & modern styling -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #eef2f7 0%, #d9e2ec 100%);
+            min-height: 100vh;
+            color: #1e2a3e;
+        }
+
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem 3rem;
+        }
+
+        /* header & school branding */
+        .hero-header {
+            background: linear-gradient(135deg, #0b2b3b 0%, #144d5c 100%);
+            border-radius: 2rem;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.2);
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .school-info h1 {
+            font-size: 1.9rem;
+            letter-spacing: -0.3px;
+            font-weight: 700;
+            background: linear-gradient(120deg, #fff, #ffecb3);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: none;
+        }
+
+        .school-info p {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 0.4rem;
+            font-weight: 500;
+        }
+
+        .teacher-badge {
+            background: rgba(255,255,240,0.15);
+            backdrop-filter: blur(4px);
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-left: 4px solid #ffcd7e;
+        }
+
+        .teacher-badge i {
+            margin-right: 8px;
+            color: #ffcd7e;
+        }
+
+        /* tab navigation */
+        .tab-nav {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+            padding-bottom: 0.5rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.3rem;
+            font-weight: 700;
+            padding: 0.75rem 2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            color: #2c5368;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tab-btn i {
+            font-size: 1.2rem;
+        }
+
+        .tab-btn.active {
+            background: #144d5c;
+            color: white;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn:not(.active):hover {
+            background: #cbdbe2;
+            color: #0a2f3c;
+        }
+
+        /* pages */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* NOTES STYLES */
+        .notes-container {
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 2rem 2rem 2.5rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            border-left: 6px solid #ffb347;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            color: #0b3b44;
+        }
+
+        .algebra-card {
+            background: #fefcf5;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border: 1px solid #e9ecef;
+        }
+
+        .algebra-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e5f6e;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .formula {
+            background: #e9f2f0;
+            padding: 0.8rem 1.2rem;
+            border-radius: 20px;
+            font-family: 'Merriweather', monospace;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 1rem 0;
+            display: inline-block;
+            box-shadow: inset 0 1px 2px #0001, 0 1px 2px white;
+        }
+
+        .example {
+            background: #eef2fa;
+            border-left: 4px solid #ffb347;
+            padding: 1rem 1.3rem;
+            border-radius: 1rem;
+            margin-top: 0.8rem;
+        }
+
+        /* QUIZ STYLES - One question at a time */
+        .quiz-card-modern {
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.2);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .question-counter {
+            background: #144d5c;
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .score-preview {
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: #f1f5f9;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            color: #1e5f6e;
+        }
+
+        .question-area {
+            margin: 2rem 0;
+        }
+
+        .question-text-large {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0b3b44;
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            margin-bottom: 2rem;
+            line-height: 1.4;
+            border: 1px solid #e2edf2;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .quiz-option {
+            background: #fefefe;
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .quiz-option:hover {
+            background: #eef2ff;
+            border-color: #144d5c;
+            transform: translateX(5px);
+        }
+
+        .quiz-option.selected {
+            background: #d9eff5;
+            border-color: #0f7b8c;
+            border-width: 2px;
+            box-shadow: 0 4px 12px rgba(15,123,140,0.15);
+        }
+
+        .option-prefix {
+            font-weight: 800;
+            background: #e9ecef;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #1e4663;
+        }
+
+        .selected .option-prefix {
+            background: #0f7b8c;
+            color: white;
+        }
+
+        .feedback-area {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            border-radius: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feedback-correct {
+            background: #e0f2e9;
+            color: #15803d;
+            border-left: 5px solid #15803d;
+        }
+
+        .feedback-wrong {
+            background: #fee2e2;
+            color: #b91c1c;
+            border-left: 5px solid #b91c1c;
+        }
+
+        .feedback-neutral {
+            background: #f1f5f9;
+            color: #4b5563;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            background: #144d5c;
+            padding: 0.9rem 2rem;
+            border-radius: 3rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary {
+            background: #3b7b8c;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #144d5c;
+            color: #144d5c;
+        }
+
+        .btn-outline:hover {
+            background: #144d5c;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #9e2d2f;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.03);
+        }
+
+        .final-score-card {
+            background: linear-gradient(135deg, #144d5c, #1e6f7e);
+            color: white;
+            padding: 2rem;
+            border-radius: 2rem;
+            text-align: center;
+        }
+
+        .final-score-card h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-note {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #3f6273;
+        }
+
+        @media (max-width: 720px) {
+            .app-container {
+                padding: 1rem;
+            }
+            .hero-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            .question-text-large {
+                font-size: 1.2rem;
+                padding: 1rem;
+            }
+            .quiz-option {
+                padding: 0.8rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <!-- School header -->
+    <div class="hero-header">
+        <div class="school-info">
+            <h1><i class="fas fa-school"></i> Dr John P. Magufuli Secondary School</h1>
+            <p>Excellence in Science & Mathematics | Form Two Algebra Hub</p>
+        </div>
+        <div class="teacher-badge">
+            <i class="fas fa-chalkboard-teacher"></i> Teacher: Ame Rashid Ame
+        </div>
+    </div>
+
+    <!-- Tabs navigation -->
+    <div class="tab-nav">
+        <button class="tab-btn active" data-page="notesPage"><i class="fas fa-book-open"></i> Algebra Notes</button>
+        <button class="tab-btn" data-page="quizPage"><i class="fas fa-puzzle-piece"></i> Interactive Quiz (200 Qs)</button>
+    </div>
+
+    <!-- PAGE 1: ALGEBRA NOTES -->
+    <div id="notesPage" class="page active-page">
+        <div class="notes-container">
+            <div class="section-title"><i class="fas fa-graduation-cap"></i> Comprehensive Algebra Summary - Form Two</div>
+            <div class="algebra-card">
+                <h3><i class="fas fa-calculator"></i> 1. Algebraic Expressions</h3>
+                <p>Algebra uses letters (variables) to represent numbers. <strong>Terms</strong>: parts separated by + or −. <strong>Like terms</strong>: same variable power.<br>
+                <span class="formula">Example: 3x + 5y - 2x + y = (3x-2x) + (5y+y) = x + 6y</span></p>
+                <div class="example"><strong>✏️ Example:</strong> Simplify 4a + 3b - a + 2b → <strong>3a + 5b</strong></div>
+            </div>
+
+            <div class="algebra-card">
+                <h3><i class="fas fa-times-circle"></i> 2. Expansion & Factorisation</h3>
+                <p><strong>Expansion:</strong> a(b + c) = ab + ac. <strong>Factorisation:</strong> reverse process.</p>
+                <span class="formula">e.g., 3x(x - 4) = 3x² - 12x</span>
+                <span class="formula">Factorise: 6x² + 9x = 3x(2x + 3)</span>
+                <div class="example"><strong>📌 Quadratic expansion:</strong> (x + 3)(x - 2) = x² + x - 6</div>
+            </div>
+
+            <div class="algebra-card">
+                <h3><i class="fas fa-superscript"></i> 3. Laws of Indices (Exponents)</h3>
+                <span class="formula">a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></span>
+                <span class="formula">a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m-n</sup></span>
+                <span class="formula">(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup></span>
+                <div class="example"><strong>🧠 Example:</strong> 2<sup>3</sup> × 2<sup>4</sup> = 2<sup>7</sup> = 128</div>
+            </div>
+
+            <div class="algebra-card">
+                <h3><i class="fas fa-brain"></i> 4. Linear Equations & Inequalities</h3>
+                <p>Solve equations by balancing: e.g., 3x + 5 = 20 → 3x = 15 → x = 5. <br>Inequalities: reverse sign when multiplying/dividing by negative.</p>
+                <div class="example"><strong>⚡ Example:</strong> Solve 2(x - 3) ≤ 10 → 2x - 6 ≤ 10 → 2x ≤ 16 → x ≤ 8</div>
+            </div>
+
+            <div class="algebra-card">
+                <h3><i class="fas fa-chart-line"></i> 5. Simultaneous Equations (2 variables)</h3>
+                <p>Substitution or elimination method. <br> <strong>Elimination:</strong> 2x + y = 7 and x - y = 2 → add: 3x = 9 → x = 3, then y = 1.</p>
+                <span class="formula">Solution: x=3, y=1</span>
+            </div>
+
+            <div class="algebra-card">
+                <h3><i class="fas fa-arrow-right"></i> 6. Quadratic Equations</h3>
+                <p>Standard form ax² + bx + c = 0. Solve by factorisation, completing square, or quadratic formula: <strong>x = [-b ± √(b² - 4ac)] / 2a</strong></p>
+                <div class="example"><strong>📐 Example:</strong> x² - 5x + 6 = 0 → (x-2)(x-3)=0 → x=2 or x=3</div>
+            </div>
+            <div class="algebra-card">
+                <h3><i class="fas fa-percent"></i> 7. Changing the Subject & Word Problems</h3>
+                <p>Rearrange formulae. Translate real scenarios into algebraic equations.</p>
+                <div class="example"><strong>🚀 Tip:</strong> Always define variables first. "Two numbers sum to 20, difference 4" → x+y=20, x-y=4 → numbers 12 and 8.</div>
+            </div>
+            <div style="margin-top: 1rem; background:#e2f0f5; border-radius: 1rem; padding: 1rem; text-align: center;">
+                <i class="fas fa-lightbulb"></i> Master these topics for high performance in Form Two National Assessment!
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 2: ONE-BY-ONE QUIZ (200 QUESTIONS) -->
+    <div id="quizPage" class="page">
+        <div id="quizDynamicContainer"></div>
+        <footer><i class="fas fa-chalkboard"></i> Teacher Ame Rashid Ame encourages step-by-step practice. Answer each question, navigate using Next/Prev.</footer>
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // GENERATE 200 UNIQUE ALGEBRA QUESTIONS (Form Two level)
+    // --------------------------------------------------------------
+    const QUESTION_SET = [];
+
+    function rand(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    // Build 200 diverse questions
+    for (let i = 1; i <= 200; i++) {
+        let type = i % 9;
+        let qText = "";
+        let options = [];
+        let correctAnswer = "";
+        
+        if (type <= 1) {
+            let a = rand(1, 6);
+            let b = rand(2, 10);
+            let c = rand(1, 5);
+            let d = rand(1, 8);
+            let expr = `${a}x + ${b} - ${c}x + ${d}`;
+            let simpX = a - c;
+            let constT = b + d;
+            let result = simpX === 0 ? `${constT}` : (simpX === 1 ? `x + ${constT}` : (simpX === -1 ? `-x + ${constT}` : `${simpX}x + ${constT}`));
+            qText = `Simplify: ${expr}`;
+            options = [result, `${simpX+1}x + ${constT-2}`, `${simpX}x - ${constT}`, `${constT}x + ${simpX}`];
+            correctAnswer = result;
+        } 
+        else if (type <= 2) {
+            let coeff = rand(2, 7);
+            let constant = rand(3, 14);
+            let sol = rand(2, 10);
+            let rhs = coeff * sol + constant;
+            qText = `Solve for x: ${coeff}x + ${constant} = ${rhs}`;
+            correctAnswer = `x = ${sol}`;
+            options = [correctAnswer, `x = ${sol+1}`, `x = ${sol-1}`, `x = ${sol+2}`];
+        }
+        else if (type <= 4) {
+            let a = rand(1, 3);
+            let b = rand(2, 5);
+            let c = rand(1, 3);
+            let d = rand(2, 5);
+            let sign1 = rand(0,1) === 0 ? '+' : '-';
+            let sign2 = rand(0,1) === 0 ? '+' : '-';
+            let bVal = sign1 === '+' ? b : -b;
+            let dVal = sign2 === '+' ? d : -d;
+            let xCoeff = bVal + dVal;
+            let constPart = bVal * dVal;
+            let expanded = `x² ${xCoeff >= 0 ? '+' : '-'} ${Math.abs(xCoeff)}x ${constPart >= 0 ? '+' : '-'} ${Math.abs(constPart)}`;
+            qText = `Expand: (x ${sign1} ${b})(x ${sign2} ${d})`;
+            options = [expanded, `x² + ${xCoeff+1}x + ${constPart}`, `x² - ${Math.abs(xCoeff)}x + ${constPart+2}`, `x² + ${bVal+dVal+3}x + ${constPart-1}`];
+            correctAnswer = expanded;
+        }
+        else if (type <= 5) {
+            let base = rand(2, 4);
+            let e1 = rand(2, 4);
+            let e2 = rand(1, 3);
+            qText = `Simplify: ${base}^{${e1}} × ${base}^{${e2}}`;
+            correctAnswer = `${base}^{${e1+e2}}`;
+            options = [correctAnswer, `${base}^{${e1+e2+1}}`, `${base*2}^{${e1+e2}}`, `${base}^{${e1*e2}}`];
+        }
+        else if (type <= 7) {
+            let xVal = rand(2, 6);
+            let yVal = rand(2, 5);
+            let c1 = rand(1, 3);
+            let c2 = rand(1, 4);
+            let eq1 = `${c1}x + ${c2}y = ${c1*xVal + c2*yVal}`;
+            let c3 = rand(1, 3);
+            let c4 = rand(1, 4);
+            let eq2 = `${c3}x + ${c4}y = ${c3*xVal + c4*yVal}`;
+            qText = `Solve system: ${eq1}, ${eq2}. Find y.`;
+            correctAnswer = `y = ${yVal}`;
+            options = [correctAnswer, `y = ${yVal+1}`, `y = ${yVal-1}`, `y = ${yVal+2}`];
+        }
+        else {
+            let sol = rand(2, 8);
+            let coeffLin = rand(2, 5);
+            let extra = rand(3, 12);
+            let equation = `${coeffLin}(x - ${extra/coeffLin>>0}) = ${coeffLin*sol - extra}`;
+            qText = `Solve linear equation: ${coeffLin}x - ${extra} = ${coeffLin*sol - extra}`;
+            correctAnswer = `x = ${sol}`;
+            options = [correctAnswer, `x = ${sol+1}`, `x = ${sol-2}`, `x = ${sol+3}`];
+        }
+
+        // shuffle options
+        let optsWithAns = [...options];
+        if (!optsWithAns.includes(correctAnswer)) optsWithAns[0] = correctAnswer;
+        for (let k = optsWithAns.length - 1; k > 0; k--) {
+            const j = Math.floor(Math.random() * (k + 1));
+            [optsWithAns[k], optsWithAns[j]] = [optsWithAns[j], optsWithAns[k]];
+        }
+        QUESTION_SET.push({
+            id: i,
+            text: qText,
+            options: optsWithAns,
+            correct: correctAnswer,
+            userAnswer: null,
+            wasCorrect: false
+        });
+    }
+
+    // Quiz state
+    let currentIndex = 0;          // 0-based
+    let userResponses = new Array(200).fill(null);
+    let quizCompleted = false;
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderCurrentQuestion() {
+        const container = document.getElementById("quizDynamicContainer");
+        if (!container) return;
+
+        if (quizCompleted) {
+            const correctCount = userResponses.filter((ans, idx) => ans !== null && ans === QUESTION_SET[idx].correct).length;
+            container.innerHTML = `
+                <div class="quiz-card-modern final-score-card">
+                    <i class="fas fa-trophy" style="font-size: 3rem;"></i>
+                    <h2>Quiz Completed!</h2>
+                    <p style="font-size: 2rem; font-weight:800;">${correctCount} / 200</p>
+                    <p style="font-size: 1.2rem;">Percentage: ${Math.round((correctCount/200)*100)}%</p>
+                    <div class="review-note">Great effort, ${correctCount === 200 ? 'Perfect Mastery!' : 'Review algebra notes and try again to improve.'}</div>
+                    <button id="restartQuizBtn" class="btn" style="margin-top: 1.5rem; background: #ffb347; color:#1e2a3e;"><i class="fas fa-redo-alt"></i> Restart Quiz</button>
+                </div>
+            `;
+            const restartBtn = document.getElementById("restartQuizBtn");
+            if (restartBtn) restartBtn.addEventListener("click", () => resetFullQuiz());
+            return;
+        }
+
+        const q = QUESTION_SET[currentIndex];
+        const selectedVal = userResponses[currentIndex] || "";
+        const letterPrefix = ['A', 'B', 'C', 'D'];
+        
+        let optionsHtml = '';
+        q.options.forEach((opt, idx) => {
+            const isSelected = (selectedVal === opt);
+            optionsHtml += `
+                <div class="quiz-option ${isSelected ? 'selected' : ''}" data-value="${escapeHtml(opt)}">
+                    <span class="option-prefix">${letterPrefix[idx]}</span>
+                    <span>${escapeHtml(opt)}</span>
+                </div>
+            `;
+        });
+
+        // feedback for current question if already answered
+        let feedbackHtml = '';
+        if (selectedVal !== null) {
+            const isCorrect = (selectedVal === q.correct);
+            if (isCorrect) {
+                feedbackHtml = `<div class="feedback-area feedback-correct"><i class="fas fa-check-circle"></i> ✅ Correct! Great job.</div>`;
+            } else {
+                feedbackHtml = `<div class="feedback-area feedback-wrong"><i class="fas fa-times-circle"></i> ❌ Wrong answer. Correct: ${escapeHtml(q.correct)}</div>`;
+            }
+        } else {
+            feedbackHtml = `<div class="feedback-area feedback-neutral"><i class="fas fa-info-circle"></i> Select an option and click "Save & Continue" or use Next.</div>`;
+        }
+
+        const answeredCount = userResponses.filter(r => r !== null).length;
+        
+        const html = `
+            <div class="quiz-card-modern">
+                <div class="progress-header">
+                    <div class="question-counter"><i class="fas fa-question-circle"></i> Question ${currentIndex+1} of 200</div>
+                    <div class="score-preview"><i class="fas fa-star"></i> Answered: ${answeredCount} / 200</div>
+                </div>
+                <div class="question-area">
+                    <div class="question-text-large">${escapeHtml(q.text)}</div>
+                    <div class="options-list" id="optionsList">
+                        ${optionsHtml}
+                    </div>
+                    ${feedbackHtml}
+                </div>
+                <div class="nav-buttons">
+                    <button class="btn btn-outline" id="prevBtn" ${currentIndex === 0 ? 'disabled style="opacity:0.5;"' : ''}><i class="fas fa-arrow-left"></i> Previous</button>
+                    <button class="btn btn-secondary" id="saveCurrentBtn"><i class="fas fa-save"></i> Save Answer</button>
+                    <button class="btn" id="nextBtn">Next <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <div style="margin-top: 1rem; text-align: center;">
+                    <button class="btn-danger btn" id="resetQuizInlineBtn" style="background:#9e2d2f;"><i class="fas fa-trash-alt"></i> Reset All Answers</button>
+                </div>
+            </div>
+        `;
+        container.innerHTML = html;
+
+        // attach option click events
+        document.querySelectorAll('.quiz-option').forEach(optDiv => {
+            optDiv.addEventListener('click', (e) => {
+                const selectedOptionText = optDiv.getAttribute('data-value');
+                // update UI selection
+                document.querySelectorAll('.quiz-option').forEach(el => el.classList.remove('selected'));
+                optDiv.classList.add('selected');
+                // store temporarily in a data attribute until saved
+                window._tempSelectedAnswer = selectedOptionText;
+                // Also update feedback to unsaved?
+                const fbDiv = document.querySelector('.feedback-area');
+                if (fbDiv && !userResponses[currentIndex]) {
+                    fbDiv.innerHTML = `<i class="fas fa-edit"></i> Answer selected. Click "Save Answer" to record.`;
+                    fbDiv.className = "feedback-area feedback-neutral";
+                }
+            });
+        });
+
+        document.getElementById("saveCurrentBtn").addEventListener("click", () => {
+            const selectedOpt = window._tempSelectedAnswer;
+            if (selectedOpt) {
+                userResponses[currentIndex] = selectedOpt;
+                // re-render to show feedback and update saved state
+                renderCurrentQuestion();
+            } else {
+                alert("Please select an option first.");
+            }
+        });
+
+        document.getElementById("nextBtn").addEventListener("click", () => {
+            // if there is unsaved selected, optionally auto-save? we require manual save but allow next without save? better to prompt?
+            if (window._tempSelectedAnswer && userResponses[currentIndex] !== window._tempSelectedAnswer) {
+                if (confirm("You have an unsaved answer. Do you want to save it before moving to next?")) {
+                    userResponses[currentIndex] = window._tempSelectedAnswer;
+                }
+            }
+            if (currentIndex + 1 < 200) {
+                currentIndex++;
+                window._tempSelectedAnswer = null;
+                renderCurrentQuestion();
+            } else {
+                // last question, check if all answered?
+                if (userResponses.filter(r => r !== null).length === 200) {
+                    quizCompleted = true;
+                    renderCurrentQuestion();
+                } else {
+                    alert("You have reached the last question. Please answer all questions then submit will be automatic once you finish all. Use 'Reset All' if needed.");
+                }
+            }
+        });
+
+        document.getElementById("prevBtn").addEventListener("click", () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                window._tempSelectedAnswer = null;
+                renderCurrentQuestion();
+            }
+        });
+
+        document.getElementById("resetQuizInlineBtn").addEventListener("click", () => {
+            if (confirm("WARNING: This will clear ALL your answers for all 200 questions. Continue?")) {
+                userResponses.fill(null);
+                quizCompleted = false;
+                currentIndex = 0;
+                window._tempSelectedAnswer = null;
+                renderCurrentQuestion();
+            }
+        });
+    }
+
+    function resetFullQuiz() {
+        userResponses.fill(null);
+        quizCompleted = false;
+        currentIndex = 0;
+        window._tempSelectedAnswer = null;
+        renderCurrentQuestion();
+    }
+
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const pages = {
+        notesPage: document.getElementById('notesPage'),
+        quizPage: document.getElementById('quizPage')
+    };
+
+    function switchPage(pageId) {
+        Object.keys(pages).forEach(id => {
+            pages[id].classList.remove('active-page');
+        });
+        pages[pageId].classList.add('active-page');
+        tabBtns.forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.getAttribute('data-page') === pageId) {
+                btn.classList.add('active');
+            }
+        });
+        if (pageId === 'quizPage') {
+            renderCurrentQuestion();
+        }
+    }
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const pageId = btn.getAttribute('data-page');
+            switchPage(pageId);
+        });
+    });
+
+    // Initial render (quiz hidden but ready)
+    window.addEventListener('DOMContentLoaded', () => {
+        renderCurrentQuestion(); // preload
+    });
+</script>
+</body>
+</html>
